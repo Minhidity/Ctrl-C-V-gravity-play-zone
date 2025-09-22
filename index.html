@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Drop Bounce with Trash</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+    }
+    canvas {
+      display: block;
+    }
+    #pasteBox {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 220px;
+      height: 100px;
+      background: #444;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #888;
+      font-family: sans-serif;
+      z-index: 10;
+      cursor: pointer;
+      user-select: none;
+      text-align: center;
+      outline: none;
+    }
+    #trashCan {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 80px;
+      height: 80px;
+      background: url('https://cdn-icons-png.flaticon.com/512/3096/3096673.png') no-repeat center/contain;
+      border: 2px solid #888;
+      border-radius: 10px;
+      z-index: 20;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    #trashCan.hover {
+      transform: scale(1.1);
+      border-color: red;
+    }
+    #trashText {
+      position: absolute;
+      bottom: 110px;
+      right: 20px;
+      color: white;
+      font-family: sans-serif;
+      font-size: 16px;
+      text-align: center;
+      display: none;
+      z-index: 25;
+    }
+  </style>
+</head>
+<body>
+  <div id="pasteBox" tabindex="0">Click + Paste Image</div>
+  <div id="trashCan"></div>
+  <div id="trashText">Deleting image</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+>
